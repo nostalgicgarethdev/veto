@@ -25,6 +25,7 @@ import { compileVeto, verifyCertificateJson } from "@/compiler";
 import { VETO_EXAMPLES, VetoExample } from "@/compiler/examples";
 import { VetoMark } from "./VetoMark";
 import { ConnectedWallet, WalletModal } from "./WalletModal";
+import { CaPill } from "./CaPill";
 
 const GITHUB_REPO_URL = "https://github.com/nostalgicgarethdev/veto";
 
@@ -199,6 +200,15 @@ export function VetoApp() {
                 {connectedWallet ? "Connected" : "Wallet"}
               </span>
             </button>
+          </div>
+        </div>
+        {/* Official contract address strip */}
+        <div className="border-t border-rule/80 bg-stone/40">
+          <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
+            <CaPill variant="strip" />
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-graphite md:inline">
+              Solana · Token-2022 · pump.fun
+            </span>
           </div>
         </div>
       </header>
@@ -1170,7 +1180,8 @@ export function VetoApp() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-graphite">
+          <div className="flex min-w-0 flex-wrap items-center gap-4 font-mono text-xs text-graphite">
+            <CaPill variant="footer" className="w-full sm:w-auto" />
             <span className="inline-flex items-center gap-1.5">
               <Terminal className="h-3.5 w-3.5 text-ink" />
               POST /api/compile
