@@ -12,3 +12,4 @@ build/
 id.json
 .DS_Store
 *.log
+.vercel

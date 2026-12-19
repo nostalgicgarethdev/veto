@@ -121,7 +121,7 @@ export function VetoApp() {
     <div className="min-h-screen bg-paper text-ink flex flex-col">
       {/* Top Architectural Header & Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
           {/* Brand Lockup */}
           <button
             onClick={() => setActiveTab("playground")}
@@ -138,10 +138,10 @@ export function VetoApp() {
             </div>
           </button>
 
-          {/* Top Tab Bar (scrollable sideways on mobile, never bottom bar) */}
+          {/* Top Tab Bar (full-width scrollable on mobile, inline on md+) */}
           <nav
             aria-label="Primary navigation"
-            className="no-scrollbar flex items-center gap-1 overflow-x-auto py-0.5"
+            className="no-scrollbar order-3 flex w-full items-center gap-1 overflow-x-auto border-t border-rule/80 pt-2 md:order-2 md:w-auto md:border-t-0 md:pt-0"
           >
             {(
               [
@@ -169,7 +169,7 @@ export function VetoApp() {
           </nav>
 
           {/* Right Utilities: GitHub + Multi-Wallet */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="order-2 flex shrink-0 items-center gap-2 md:order-3">
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
@@ -340,7 +340,7 @@ export function VetoApp() {
                       ? `VERIFIED · ${result.stats.provenCount}/${result.obligations.length} PROVEN`
                       : `VETOED · ${result.stats.vetoedCount} FAILED`}
                   </span>
-                  <span className="border-l border-current/25 pl-2 text-[11px] opacity-80">
+                  <span suppressHydrationWarning className="border-l border-current/25 pl-2 text-[11px] opacity-80">
                     {result.compileTimeMs}ms
                   </span>
                 </div>
