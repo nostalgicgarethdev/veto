@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #F6F3EC;
+  --bg-parchment: #FBF9F4;
+  --ink: #141311;
+  --rule: #D5CEC0;
+  --vermilion: #D9381E;
+  --proof: #136F4B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #F6F3EC;
+  color: #141311;
+  overflow-x: hidden;
+}
+
+/* Precision architectural hairline scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C1B2;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E9687;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (pointer: fine) {
+  body.veto-custom-cursor,
+  body.veto-custom-cursor a,
+  body.veto-custom-cursor button {
+    cursor: none;
+  }
+}
+
+@keyframes vetoBootBar {
+  0% {
+    transform: scaleX(0);
+  }
+  65% {
+    transform: scaleX(0.84);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-veto-boot {
+  transform-origin: left center;
+  animation: vetoBootBar 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

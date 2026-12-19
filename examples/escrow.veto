@@ -1,0 +1,37 @@
+program AtomicEscrow {
+    account Escrow {
+        maker: pubkey,
+        amount: u64,
+        completed: bool,
+    }
+
+    instruction create(
+        init pda("escrow") escrow: Escrow,
+        signer maker: pubkey,
+        amount: u64,
+    )
+        requires amount > 0
+        ensures escrow.amount == amount
+        ensures escrow.completed == false
+    {
+        escrow.maker = maker
+        escrow.amount = amount
+        escrow.completed = false
+        emit EscrowOpened(amount: amount)
+    }
+
+    instruction cancel(
+        mut pda("escrow") escrow: Escrow,
+        signer maker: pubkey,
+    )
+        requires maker == escrow.maker
+        requires escrow.completed == false
+        ensures escrow.completed == true
+    {
+        let refund = escrow.amount
+        escrow.amount = 0
+        escrow.completed = true
+        transfer(escrow, maker, refund)
+        emit EscrowCancelled(refund: refund)
+    }
+}

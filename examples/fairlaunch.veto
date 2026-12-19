@@ -1,0 +1,44 @@
+program FairLaunch {
+    account Launch {
+        creator: pubkey,
+        total_supply: u64,
+        max_supply: u64,
+        reserve_sol: u64,
+        locked_liquidity: u64,
+    }
+
+    invariant launch.total_supply <= launch.max_supply
+    invariant launch.reserve_sol >= launch.locked_liquidity
+
+    instruction buy_curve(
+        mut pda("launch") launch: Launch,
+        signer buyer: pubkey,
+        tokens: u64,
+        sol_paid: u64,
+    )
+        requires tokens > 0
+        requires sol_paid > 0
+        requires launch.total_supply + tokens <= launch.max_supply
+        ensures launch.total_supply == old(launch.total_supply) + tokens
+        ensures launch.reserve_sol == old(launch.reserve_sol) + sol_paid
+    {
+        launch.total_supply += tokens
+        launch.reserve_sol += sol_paid
+        emit CurveBuy(tokens: tokens, sol_paid: sol_paid)
+    }
+
+    instruction claim_fees(
+        mut pda("launch") launch: Launch,
+        signer creator: pubkey,
+        amount: u64,
+    )
+        requires creator == launch.creator
+        requires amount > 0
+        requires launch.reserve_sol - amount >= launch.locked_liquidity
+        ensures launch.reserve_sol == old(launch.reserve_sol) - amount
+    {
+        launch.reserve_sol -= amount
+        transfer(launch, creator, amount)
+        emit FeesClaimed(amount: amount)
+    }
+}

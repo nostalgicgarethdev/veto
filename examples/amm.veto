@@ -1,0 +1,26 @@
+program ConstantProductAMM {
+    account Pool {
+        authority: pubkey,
+        reserve_a: u64,
+        reserve_b: u64,
+        fee_bps: u64,
+    }
+
+    invariant pool.reserve_a > 0 && pool.reserve_b > 0
+
+    instruction swap_a_for_b(
+        mut pda("pool") pool: Pool,
+        signer trader: pubkey,
+        amount_in: u64,
+    )
+        requires amount_in > 0
+        requires pool.fee_bps <= 1000
+        ensures pool.reserve_a * pool.reserve_b >= old(pool.reserve_a) * old(pool.reserve_b)
+    {
+        let denom = pool.reserve_a + amount_in
+        let amount_out = (pool.reserve_b * amount_in) / denom
+        pool.reserve_a += amount_in
+        pool.reserve_b -= amount_out
+        emit Swapped(amount_in: amount_in, amount_out: amount_out)
+    }
+}

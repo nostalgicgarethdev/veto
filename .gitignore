@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+.env
+.env.*
+*.pem
+*.key
+*keypair*.json
+id.json
+.DS_Store
+*.log

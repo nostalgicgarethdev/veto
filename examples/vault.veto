@@ -1,0 +1,48 @@
+program SolvencyVault {
+    account Vault {
+        authority: pubkey,
+        balance: u64,
+        reserved: u64,
+    }
+
+    invariant vault.balance >= vault.reserved
+
+    instruction initialize(
+        init pda("vault") vault: Vault,
+        signer authority: pubkey,
+    )
+        ensures vault.balance == 0
+        ensures vault.reserved == 0
+    {
+        vault.authority = authority
+        vault.balance = 0
+        vault.reserved = 0
+    }
+
+    instruction deposit(
+        mut vault: Vault,
+        signer depositor: pubkey,
+        amount: u64,
+    )
+        requires amount > 0
+        ensures vault.balance == old(vault.balance) + amount
+    {
+        vault.balance += amount
+        emit Deposited(amount: amount)
+    }
+
+    instruction withdraw(
+        mut pda("vault") vault: Vault,
+        signer authority: pubkey,
+        amount: u64,
+    )
+        requires authority == vault.authority
+        requires amount > 0
+        requires vault.balance - amount >= vault.reserved
+        ensures vault.balance == old(vault.balance) - amount
+    {
+        vault.balance -= amount
+        transfer(vault, authority, amount)
+        emit Withdrawn(amount: amount)
+    }
+}
